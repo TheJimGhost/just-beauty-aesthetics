@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import { BRAND, BRAND_IMAGES } from "../data/brand";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-avatar" aria-hidden="true">
+        <Image src={BRAND_IMAGES.logo} alt="" widths={[92, 160]} sizes="46px" format="webp" quality={90} />
+      </span>
+      <div>
+        <p class="footer-title">{BRAND.name}</p>
+        <p class="footer-sub">{BRAND.founder} ({BRAND.credential}) · {BRAND.locationLabel}</p>
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="#aura-glow">Aura Glow</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#vanilla-suede">Vanilla Suede</a>
+      <a href="#philosophy">Glow Journal</a>
+      <a href="#about">Book</a>
+    </nav>
+
+    <div class="footer-meta">
+      &copy; <span id="copyright-year">2026</span> {BRAND.name}
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick Booking Actions">
+  <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="sticky-btn">Instagram DM</a>
+  <button type="button" class="sticky-btn sticky-btn-gold js-open-booking">Book Ritual</button>
+  <a href={BRAND.emailHref} class="sticky-btn">Email</a>
+</div>

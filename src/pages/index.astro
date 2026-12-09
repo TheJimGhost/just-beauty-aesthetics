@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import AuraGlowSection from "../components/AuraGlowSection.astro";
+import TreatmentsSection from "../components/TreatmentsSection.astro";
+import VanillaSuedeSection from "../components/VanillaSuedeSection.astro";
+import PhilosophyGallerySection from "../components/PhilosophyGallerySection.astro";
+import AboutConnectSection from "../components/AboutConnectSection.astro";
+import Footer from "../components/Footer.astro";
+import BookingModal from "../components/BookingModal.astro";
+import Lightbox from "../components/Lightbox.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <AuraGlowSection />
+    <TreatmentsSection />
+    <VanillaSuedeSection />
+    <PhilosophyGallerySection />
+    <AboutConnectSection />
+  </main>
+  <Footer />
+  <BookingModal />
+  <Lightbox />
+</BaseLayout>

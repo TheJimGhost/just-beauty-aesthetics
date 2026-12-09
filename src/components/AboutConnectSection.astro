@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import { BRAND, BRAND_IMAGES } from "../data/brand";
+---
+
+<section class="section section-travertine" id="about">
+  <div class="container about-grid">
+    <div class="about-panel reveal">
+      <span class="eyebrow">Meet Your Esthetician</span>
+      <div class="founder-header">
+        <div class="founder-crest">
+          <Image src={BRAND_IMAGES.logo} alt="Just Beauty Aesthetics crest" widths={[156, 300]} sizes="78px" format="webp" quality={90} />
+        </div>
+        <div>
+          <h3>{BRAND.founder}</h3>
+          <span>Justine Jade · {BRAND.credential}</span>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        Based in <strong>{BRAND.locationLabel}</strong>, Justine blends evidence-based skincare (including customized <strong>Dermalogica</strong> protocols) with restorative holistic rituals — from cooling jelly masks and cryotherapy ice rolling to sound bath self-care and botanical bodycare.
+      </p>
+
+      <p class="section-intro">
+        Whether you’re booking your very first facial, building a calmer skincare routine, or exploring our upcoming <strong>Vanilla Suede</strong> body lotion, every experience is unhurried, welcoming, and tailored completely to you.
+      </p>
+
+      <div class="credential-badges">
+        <span class="cred-pill">Licensed Esthetician</span>
+        <span class="cred-pill">Tampa, Florida</span>
+        <span class="cred-pill">Dermalogica Protocols</span>
+        <span class="cred-pill">Holistic Self-Care</span>
+      </div>
+
+      <div style="margin-top: auto; padding-top: 0.75rem;">
+        <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          View Client Reviews Highlight on IG &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="connect-panel reveal" id="book">
+      <span class="eyebrow eyebrow-light">Book Your Self-Care Ritual</span>
+      <h2 class="section-title section-title-light">Ready to <em>Glow</em> in Tampa?</h2>
+      <p class="section-intro section-intro-light">
+        Appointments and skincare consultations are booked directly with Justine via Instagram DM or email. Reach out below and she’ll confirm availability and private studio details.
+      </p>
+
+      <div class="connect-channels">
+        <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="channel-card">
+          <div>
+            <small>Instagram · Fastest Booking</small>
+            <strong>DM {BRAND.instagramHandle}</strong>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a href={BRAND.emailHref} class="channel-card">
+          <div>
+            <small>Direct Email</small>
+            <strong>{BRAND.email}</strong>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a href={BRAND.facebookUrl} target="_blank" rel="noopener noreferrer" class="channel-card">
+          <div>
+            <small>Facebook Business Page</small>
+            <strong>{BRAND.facebookName}</strong>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <button type="button" class="btn btn-gold btn-full btn-lg js-open-booking">
+        Open Guided Booking Request
+      </button>
+
+      <p class="studio-note">
+        Located in Tampa, FL · Exact studio directions and appointment prep notes are sent upon confirmation.
+      </p>
+    </div>
+  </div>
+</section>

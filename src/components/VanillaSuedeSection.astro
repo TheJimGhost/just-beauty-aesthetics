@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import { BRAND_IMAGES, VANILLA_SUEDE_INGREDIENTS } from "../data/brand";
+---
+
+<section class="section section-espresso" id="vanilla-suede">
+  <div class="container launch-grid">
+    <div class="reveal">
+      <span class="launch-pill">✦ Coming Soon · Bodycare Collection</span>
+      <h2 class="section-title section-title-light">
+        Introducing <em>Vanilla Suede</em> Body Lotion
+      </h2>
+      <p class="section-intro section-intro-light">
+        Crafted to extend that post-facial calm into your everyday body ritual. Rich botanical oils meet warm Madagascar Vanilla and grounding Cedarwood inside a timeless amber apothecary bottle.
+      </p>
+
+      <ul class="ingredients-list">
+        {
+          VANILLA_SUEDE_INGREDIENTS.map((ing) => (
+            <li>
+              <strong>{ing.name}</strong>
+              <span>{ing.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button
+        type="button"
+        class="btn btn-gold btn-lg js-open-booking"
+        data-service="Vanilla Suede Body Lotion — Launch Waitlist"
+      >
+        Join the Launch Waitlist
+      </button>
+    </div>
+
+    <div class="bottle-stage reveal">
+      <Image
+        src={BRAND_IMAGES.vanillaSuede}
+        alt="Just Beauty Aesthetics Vanilla Suede Body Lotion in an amber glass pump bottle on sunlit travertine stone"
+        widths={[420, 540]}
+        sizes="(max-width: 1040px) 100vw, 440px"
+        format="webp"
+        quality={90}
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

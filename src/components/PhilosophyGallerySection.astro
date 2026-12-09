@@ -1,0 +1,87 @@
+---
+import { getImage, Image } from "astro:assets";
+import { BRAND_IMAGES, GALLERY_ITEMS, GLOW_PILLARS } from "../data/brand";
+
+const preparedGallery = await Promise.all(
+  GALLERY_ITEMS.map(async (item) => {
+    const full = await getImage({
+      src: item.image,
+      width: 1200,
+      format: "webp",
+      quality: 86,
+    });
+    return { ...item, lightboxSrc: full.src };
+  })
+);
+---
+
+<section class="section section-ivory" id="philosophy">
+  <div class="container">
+    <div class="philosophy-grid">
+      <div class="philosophy-card reveal">
+        <Image
+          src={BRAND_IMAGES.gutHealth}
+          alt="Justine's Aesthetics holistic guide: The Power of Gut Health — Healthy Gut, Glowing You"
+          widths={[420, 640]}
+          sizes="(max-width: 1040px) 100vw, 44vw"
+          format="webp"
+          quality={88}
+          loading="lazy"
+        />
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">Holistic Glow Journal</span>
+        <h2 class="section-title">Healthy Gut, <em>Glowing You</em></h2>
+        <p class="section-intro">
+          Radiant skin is never just one bottle — it’s the harmony of targeted clinical treatments, mindful daily habits, and inner wellness. Here are the daily rituals Justine shares with every client.
+        </p>
+
+        <div class="pillars-grid">
+          {
+            GLOW_PILLARS.map((pillar) => (
+              <div class="pillar-item">
+                <span class="pillar-num">{pillar.num}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head section-head-center reveal">
+      <span class="eyebrow">Brand Aesthetic &amp; Highlights</span>
+      <h2 class="section-title">Inside the <em>Just Beauty</em> World</h2>
+      <p class="section-intro">
+        Real moments, treatment cards, and upcoming botanical launches from <strong>@justbeauty_aesthetics</strong>. Click any card to view up close.
+      </p>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      {
+        preparedGallery.map((card) => (
+          <button
+            type="button"
+            class="gallery-card reveal"
+            data-lightbox-trigger
+            data-full={card.lightboxSrc}
+            data-caption={card.caption}
+          >
+            <Image
+              src={card.image}
+              alt={card.alt}
+              widths={[380, 620]}
+              sizes="(max-width: 720px) 100vw, (max-width: 1040px) 50vw, 33vw"
+              format="webp"
+              quality={84}
+              loading="lazy"
+            />
+            <span class="gallery-caption">{card.title}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

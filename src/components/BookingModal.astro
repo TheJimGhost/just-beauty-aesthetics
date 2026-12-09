@@ -1,0 +1,90 @@
+---
+import { BRAND, TREATMENTS } from "../data/brand";
+---
+
+<div class="modal" id="booking-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close booking dialog">&times;</button>
+
+    <div id="booking-form-view">
+      <span class="eyebrow">Just Beauty Aesthetics · Tampa, FL</span>
+      <h2 class="modal-title" id="booking-modal-title">Book Your Ritual</h2>
+      <p class="modal-sub">
+        Select your desired treatment or waitlist item. We’ll prepare a clean message you can email directly to Justine or paste into <strong>{BRAND.instagramHandle}</strong> DMs.
+      </p>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="form-row">
+          <label for="bk-service">Treatment / Request</label>
+          <select id="bk-service" name="service" required>
+            {
+              TREATMENTS.map((item) => (
+                <option value={`${item.name} (${item.price})`}>
+                  {item.name} — {item.price}
+                </option>
+              ))
+            }
+            <option value="Vanilla Suede Body Lotion — Launch Waitlist">
+              Vanilla Suede Body Lotion — Launch Waitlist
+            </option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bk-timing">Preferred Timing</label>
+            <select id="bk-timing" name="timing">
+              <option value="Weekday Morning / Midday">Weekday Morning / Midday</option>
+              <option value="Weekday Afternoon / Evening">Weekday Afternoon / Evening</option>
+              <option value="Weekend">Weekend</option>
+              <option value="Flexible / First Available">Flexible / First Available</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="bk-name">Your Name</label>
+            <input type="text" id="bk-name" name="name" placeholder="e.g. Maya" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="bk-contact">Instagram Handle or Phone (Optional)</label>
+          <input type="text" id="bk-contact" name="contact" placeholder="@yourhandle or phone number" />
+        </div>
+
+        <div class="form-row">
+          <label for="bk-notes">Skin Goals or Questions (Optional)</label>
+          <textarea id="bk-notes" name="notes" rows="2" placeholder="e.g. hydration, sensitive skin, dermaplaning add-on..."></textarea>
+        </div>
+
+        <p class="form-error" id="booking-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Prepare Booking Message</button>
+      </form>
+    </div>
+
+    <div id="booking-confirm-view" class="booking-confirm" hidden>
+      <div class="confirm-badge" aria-hidden="true">✦</div>
+      <h3 class="modal-title">Your Note Is Ready</h3>
+      <p class="modal-sub">
+        Send your pre-filled inquiry directly via email, or copy it in one tap to paste into Justine’s Instagram DMs.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a href="#" id="email-launch-btn" class="btn btn-primary btn-full btn-lg">
+          Email {BRAND.email}
+        </a>
+        <button type="button" id="copy-dm-btn" class="btn btn-gold btn-full">
+          Copy Message for IG DM
+        </button>
+        <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+          Open {BRAND.instagramHandle} on Instagram ↗
+        </a>
+        <button type="button" class="btn btn-outline btn-full" id="booking-reset-btn">
+          Edit Details
+        </button>
+      </div>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>

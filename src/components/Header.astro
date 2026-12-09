@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import { BRAND, BRAND_IMAGES } from "../data/brand";
+---
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label={`${BRAND.name} Home`}>
+      <span class="brand-avatar" aria-hidden="true">
+        <Image src={BRAND_IMAGES.logo} alt="" widths={[92, 160]} sizes="46px" format="webp" quality={90} />
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">{BRAND.name}</span>
+        <span class="brand-sub">Tampa, FL · Skincare &amp; Wellness</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      <a href="#aura-glow">Aura Glow</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#vanilla-suede">Vanilla Suede</a>
+      <a href="#philosophy">Glow Journal</a>
+      <a href="#about">Meet Justine</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Follow @justbeauty_aesthetics on Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>{BRAND.instagramHandle}</span>
+      </a>
+      <button type="button" class="btn btn-primary btn-sm js-open-booking">Book a Ritual</button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-backdrop" data-close-drawer></div>
+  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-top">
+      <span class="brand-name">{BRAND.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close navigation">&times;</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile Links">
+      <a href="#aura-glow" data-close-drawer>The Aura Glow Facial</a>
+      <a href="#treatments" data-close-drawer>Treatments &amp; Rituals</a>
+      <a href="#vanilla-suede" data-close-drawer>Vanilla Suede Bodycare</a>
+      <a href="#philosophy" data-close-drawer>Holistic Glow Journal</a>
+      <a href="#about" data-close-drawer>Meet Justine &amp; Book</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn btn-primary btn-full js-open-booking" data-close-drawer>Book Your Ritual</button>
+      <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">DM {BRAND.instagramHandle}</a>
+    </div>
+  </div>
+</div>

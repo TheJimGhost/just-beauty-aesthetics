@@ -1,0 +1,56 @@
+---
+import { TREATMENTS } from "../data/brand";
+---
+
+<section class="section section-ivory" id="treatments">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Personalized Menu</span>
+        <h2 class="section-title">Skincare, Wellness &amp; <em>Beauty Rituals</em></h2>
+      </div>
+      <p class="section-intro">
+        Every appointment is tailored to your unique skin type, sensitivity, and glow goals. Select a ritual below to inquire via email or Instagram DM.
+      </p>
+    </div>
+
+    <div class="filter-tabs reveal" role="tablist" aria-label="Treatment categories">
+      <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-treatment-filter="all">All Rituals</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-treatment-filter="facials">Facials &amp; Skin</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-treatment-filter="wellness">Consults &amp; Wellness</button>
+      <button type="button" class="filter-tab" role="tab" aria-selected="false" data-treatment-filter="beauty">Lashes, Brows &amp; Smooth</button>
+    </div>
+
+    <div class="treatments-grid" id="treatments-grid">
+      {
+        TREATMENTS.map((item) => (
+          <article
+            class:list={["treatment-card", "reveal", item.highlight && "is-featured"]}
+            data-category={item.category}
+          >
+            <div class="treatment-top">
+              <div>
+                <span class="treatment-badge">{item.badge}</span>
+                <h3>{item.name}</h3>
+              </div>
+              <span class="treatment-price">{item.price}</span>
+            </div>
+            <p class="treatment-desc">{item.description}</p>
+            <ul class="treatment-list">
+              {item.includes.map((point) => <li>{point}</li>)}
+            </ul>
+            <div class="treatment-foot">
+              <button
+                type="button"
+                class="treatment-cta js-open-booking"
+                data-service={`${item.name} (${item.price})`}
+              >
+                Request This Ritual &rarr;
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

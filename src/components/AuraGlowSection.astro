@@ -1,0 +1,67 @@
+---
+import { getImage, Image } from "astro:assets";
+import { AURA_GLOW_MODALITIES, BRAND_IMAGES } from "../data/brand";
+
+const fullFlyer = await getImage({
+  src: BRAND_IMAGES.auraGlowFlyer,
+  width: 1200,
+  format: "webp",
+  quality: 88,
+});
+---
+
+<section class="section section-travertine" id="aura-glow">
+  <div class="container aura-grid">
+    <button
+      type="button"
+      class="aura-card-frame reveal"
+      data-lightbox-trigger
+      data-full={fullFlyer.src}
+      data-caption="The Aura Glow Facial — Signature Deep-Cleansing Ritual & Additional Modalities"
+      aria-label="Inspect The Aura Glow Facial treatment card"
+    >
+      <Image
+        src={BRAND_IMAGES.auraGlowFlyer}
+        alt="The Aura Glow Facial official menu card listing deep cleansing, steam, exfoliation, customized mask, and additional modalities"
+        widths={[480, 820]}
+        sizes="(max-width: 1040px) 100vw, 44vw"
+        format="webp"
+        quality={86}
+        loading="lazy"
+      />
+    </button>
+
+    <div class="reveal">
+      <span class="eyebrow">Signature Experience</span>
+      <h2 class="section-title">The <em>Aura Glow</em> Facial</h2>
+
+      <div class="aura-price-tag">
+        <strong>$50</strong>
+        <span>Limited-Time Signature Offer · Tampa, FL</span>
+      </div>
+
+      <p class="section-intro">
+        Your skin will relish this deep-cleansing facial as it is double cleansed, steamed, exfoliated, and treated with a customized mask for your exact skin type — leaving you refreshed, renewed, and visibly luminous.
+      </p>
+
+      <div class="modalities-grid">
+        {
+          AURA_GLOW_MODALITIES.map((mod) => (
+            <div class="modality-card">
+              <strong>{mod.title}</strong>
+              <p>{mod.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary btn-lg js-open-booking"
+        data-service="The Aura Glow Facial ($50 Offer)"
+      >
+        Reserve The Aura Glow Facial
+      </button>
+    </div>
+  </div>
+</section>

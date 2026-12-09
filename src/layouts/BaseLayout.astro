@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+import { BRAND } from "../data/brand";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Just Beauty Aesthetics — Luxury Skincare & Holistic Facials | Tampa, FL",
+  description = "Luxury skincare, personalized Dermalogica facials, The Aura Glow Facial, holistic sound therapy, and Vanilla Suede bodycare by Licensed Esthetician Justine Young (Justine Jade) in Tampa, Florida.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://justbeautyaestheticstampa.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#faf7f2" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-FL" />
+    <meta name="geo.placename" content="Tampa, Florida" />
+    <meta name="geo.position" content={`${BRAND.lat};${BRAND.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon (Gold Lotus / JB Emblem) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23231A17'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D4B072' stroke-width='1.8'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23FAF7F2'%3EJB%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Cormorant Garamond + Tenor Sans + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tenor+Sans&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>

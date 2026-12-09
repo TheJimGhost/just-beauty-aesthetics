@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import { BRAND, BRAND_IMAGES } from "../data/brand";
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Tampa, Florida · Licensed Esthetician</span>
+
+      <h1 class="hero-title">
+        Luxury Skincare.<br />
+        <em>A Glow That’s Uniquely Yours.</em>
+      </h1>
+
+      <p class="hero-lead">
+        A little self-care, a little science, and a whole lot of skincare love. Discover personalized Dermalogica facials, holistic wellness rituals, and botanical bodycare curated by <strong>{BRAND.founder}</strong> (<em>Justine Jade</em>).
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary btn-lg js-open-booking" data-service="The Aura Glow Facial ($50 Offer)">
+          Book Your Facial
+        </button>
+        <a href="#treatments" class="btn btn-outline btn-lg">Explore Treatments</a>
+        <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+          DM {BRAND.instagramHandle}
+        </a>
+      </div>
+
+      <div class="hero-meta-strip">
+        <div class="hero-meta-item">
+          <strong>Esthetician</strong>
+          <span>Justine Young · Licensed</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>Location</strong>
+          <span>{BRAND.locationLabel}</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>Coming Soon</strong>
+          <span>Vanilla Suede Body Lotion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-arch">
+        <Image
+          src={BRAND_IMAGES.peonyCover}
+          alt="Soft blush-pink peony bouquet bathed in warm sunlight representing Just Beauty Aesthetics"
+          widths={[480, 820]}
+          sizes="(max-width: 1040px) 90vw, 450px"
+          format="webp"
+          quality={86}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="hero-offer-pill">
+        <small>Signature Ritual</small>
+        <strong>The Aura Glow Facial · $50</strong>
+      </div>
+
+      <div class="hero-seal-float">
+        <Image
+          src={BRAND_IMAGES.logo}
+          alt="Just Beauty Aesthetics official line-art portrait emblem"
+          widths={[160, 300]}
+          sizes="140px"
+          format="webp"
+          quality={90}
+          loading="eager"
+        />
+        <span>Skincare · Bodycare · Wellness</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-ribbon" aria-hidden="true">
+    <div class="container brand-ribbon-inner">
+      <span>SKINCARE</span>
+      <span class="ribbon-dot">✦</span>
+      <span>BODYCARE</span>
+      <span class="ribbon-dot">✦</span>
+      <span>WELLNESS</span>
+      <span class="ribbon-dot">✦</span>
+      <span>DERMALOGICA FACIALS</span>
+      <span class="ribbon-dot">✦</span>
+      <span>SOUND THERAPY</span>
+      <span class="ribbon-dot">✦</span>
+      <span>TAMPA, FL</span>
+    </div>
+  </div>
+</section>
