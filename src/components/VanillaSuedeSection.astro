@@ -1,49 +1,210 @@
 ---
-import { Image } from "astro:assets";
-import { BRAND_IMAGES, VANILLA_SUEDE_INGREDIENTS } from "../data/brand";
+import { getImage, Image } from "astro:assets";
+import {
+  ARTISAN_SOAP_VARIETIES,
+  BRAND,
+  PREORDER_CHECKLIST,
+  PREORDER_PRODUCTS,
+} from "../data/brand";
+
+const preparedProducts = await Promise.all(
+  PREORDER_PRODUCTS.map(async (prod) => {
+    const full = await getImage({
+      src: prod.image,
+      width: 1200,
+      format: "webp",
+      quality: 88,
+    });
+    return { ...prod, lightboxSrc: full.src };
+  })
+);
 ---
 
-<section class="section section-espresso" id="vanilla-suede">
-  <div class="container launch-grid">
-    <div class="reveal">
-      <span class="launch-pill">✦ Coming Soon · Bodycare Collection</span>
-      <h2 class="section-title section-title-light">
-        Introducing <em>Vanilla Suede</em> Body Lotion
-      </h2>
+<section class="section section-espresso" id="preorder">
+  <span id="vanilla-suede" aria-hidden="true"></span>
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="launch-pill">✦ Small-Batch Launch · Pre-Order List Open</span>
+        <h2 class="section-title section-title-light">
+          The New <em>Bodycare Collection</em>
+        </h2>
+      </div>
       <p class="section-intro section-intro-light">
-        Crafted to extend that post-facial calm into your everyday body ritual. Rich botanical oils meet warm Madagascar Vanilla and grounding Cedarwood inside a timeless amber apothecary bottle.
+        Handcrafted in small batches by Justine — reserve your favorites below to get first priority, launch-day pricing, and early access before each drop sells out.
       </p>
-
-      <ul class="ingredients-list">
-        {
-          VANILLA_SUEDE_INGREDIENTS.map((ing) => (
-            <li>
-              <strong>{ing.name}</strong>
-              <span>{ing.note}</span>
-            </li>
-          ))
-        }
-      </ul>
-
-      <button
-        type="button"
-        class="btn btn-gold btn-lg js-open-booking"
-        data-service="Vanilla Suede Body Lotion — Launch Waitlist"
-      >
-        Join the Launch Waitlist
-      </button>
     </div>
 
-    <div class="bottle-stage reveal">
-      <Image
-        src={BRAND_IMAGES.vanillaSuede}
-        alt="Just Beauty Aesthetics Vanilla Suede Body Lotion in an amber glass pump bottle on sunlit travertine stone"
-        widths={[420, 540]}
-        sizes="(max-width: 1040px) 100vw, 440px"
-        format="webp"
-        quality={90}
-        loading="lazy"
-      />
+    <!-- 3 New Product Drop Cards -->
+    <div class="drops-grid">
+      {
+        preparedProducts.map((prod) => (
+          <article class="drop-card reveal">
+            <button
+              type="button"
+              class="drop-media"
+              data-lightbox-trigger
+              data-full={prod.lightboxSrc}
+              data-caption={`${prod.name} — ${prod.subtitle} (Pre-Order Open)`}
+              aria-label={`Zoom in on ${prod.name}`}
+            >
+              <Image
+                src={prod.image}
+                alt={prod.alt}
+                widths={[420, 760]}
+                sizes="(max-width: 1040px) 100vw, 33vw"
+                format="webp"
+                quality={88}
+                loading="lazy"
+              />
+              <span class="drop-badge">{prod.dropTag}</span>
+            </button>
+
+            <div class="drop-body">
+              <h3>{prod.name}</h3>
+              <span class="drop-sub">{prod.subtitle}</span>
+              <p class="drop-desc">{prod.description}</p>
+
+              <ul class="drop-points">
+                {prod.highlights.map((pt) => <li>{pt}</li>)}
+              </ul>
+
+              {prod.id === "artisan-soaps" && (
+                <div class="soap-varieties">
+                  {ARTISAN_SOAP_VARIETIES.map((soap) => (
+                    <button
+                      type="button"
+                      class="soap-chip js-select-preorder"
+                      data-preorder-value={soap.selectValue}
+                    >
+                      <strong>{soap.name}</strong>
+                      <span>{soap.note}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <p class="drop-ingredients">{prod.ingredientsNote}</p>
+
+              <button
+                type="button"
+                class="btn btn-gold btn-full js-select-preorder"
+                data-preorder-value={prod.selectValue}
+              >
+                + Add to My Pre-Order List
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Dedicated On-Page Pre-Order List Form -->
+    <div class="preorder-panel reveal" id="preorder-list">
+      <div class="preorder-panel-head">
+        <div>
+          <span class="eyebrow eyebrow-light">Reserve Early · Zero Obligation</span>
+          <h3 class="preorder-title">Join the <em>Pre-Order List</em></h3>
+          <p class="preorder-sub">
+            Check the products and soap scents you want reserved. When you submit, we’ll generate your itemized pre-order request ready to send straight to Justine via email or <strong>{BRAND.instagramHandle}</strong> DM.
+          </p>
+        </div>
+        <div class="preorder-counter" aria-live="polite">
+          <strong id="preorder-count">0</strong>
+          <span>Items Selected</span>
+        </div>
+      </div>
+
+      <div id="preorder-form-view">
+        <form class="preorder-form" id="preorder-form" novalidate>
+          <fieldset class="preorder-fieldset">
+            <legend>1. Select the Products You Want to Pre-Order</legend>
+            <div class="preorder-checklist">
+              {
+                PREORDER_CHECKLIST.map((item) => (
+                  <label class="preorder-option" for={item.id}>
+                    <input
+                      type="checkbox"
+                      id={item.id}
+                      name="products"
+                      value={item.label}
+                      class="js-preorder-checkbox"
+                    />
+                    <span class="preorder-option-box" aria-hidden="true">✓</span>
+                    <span class="preorder-option-copy">
+                      <strong>{item.label}</strong>
+                      <small>{item.tag}</small>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="preorder-inputs-grid">
+            <div class="form-row form-row-dark">
+              <label for="po-name">2. Your Name</label>
+              <input type="text" id="po-name" name="name" placeholder="e.g. Maya" required />
+            </div>
+            <div class="form-row form-row-dark">
+              <label for="po-contact">Email or Instagram Handle</label>
+              <input type="text" id="po-contact" name="contact" placeholder="you@email.com or @handle" required />
+            </div>
+            <div class="form-row form-row-dark">
+              <label for="po-phone">Phone / SMS (Optional)</label>
+              <input type="tel" id="po-phone" name="phone" placeholder="(813) 555-0199" />
+            </div>
+            <div class="form-row form-row-dark">
+              <label for="po-qty">Quantity / Fulfillment</label>
+              <select id="po-qty" name="fulfillment">
+                <option value="1 of each selected · Tampa local pickup">1 of each · Tampa local pickup</option>
+                <option value="1 of each selected · Shipping requested">1 of each · Shipping requested</option>
+                <option value="2+ / Gift Set · Contact me for bundle">2+ / Gift Set · Bundle inquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row form-row-dark">
+            <label for="po-notes">Notes or Extra Quantities (Optional)</label>
+            <input type="text" id="po-notes" name="notes" placeholder="e.g. 2 Pink Kiss bars + 1 Petal Kiss oil for a birthday gift" />
+          </div>
+
+          <p class="form-error form-error-light" id="preorder-error" role="alert" aria-live="polite"></p>
+
+          <div class="preorder-submit-row">
+            <button type="submit" class="btn btn-gold btn-lg">
+              Reserve My Pre-Order Spot ✦
+            </button>
+            <span class="preorder-saved-note" id="preorder-saved-badge" hidden>
+              ✓ Saved on this device
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <div id="preorder-confirm-view" class="preorder-confirm" hidden>
+        <div class="confirm-badge confirm-badge-gold" aria-hidden="true">✦</div>
+        <h3 class="preorder-title">Your Pre-Order Request Is Ready!</h3>
+        <p class="preorder-sub">
+          Tap below to email your itemized pre-order straight to Justine, or copy it in one tap to DM <strong>{BRAND.instagramHandle}</strong> on Instagram.
+        </p>
+        <div class="preorder-summary-box" id="preorder-summary"></div>
+        <div class="preorder-confirm-actions">
+          <a href="#" id="po-email-btn" class="btn btn-gold btn-lg">
+            Send Pre-Order Email to {BRAND.email}
+          </a>
+          <button type="button" id="po-copy-btn" class="btn btn-outline-light btn-lg">
+            Copy Pre-Order for IG DM
+          </button>
+          <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            Open {BRAND.instagramHandle} ↗
+          </a>
+          <button type="button" id="po-edit-btn" class="btn btn-outline-light">
+            Edit Pre-Order
+          </button>
+        </div>
+        <p class="copy-status copy-status-light" id="po-copy-status" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </section>

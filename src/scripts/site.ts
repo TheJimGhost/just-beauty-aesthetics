@@ -1,4 +1,5 @@
 const BRAND_EMAIL = "justineaesthetican@gmail.com";
+const PREORDER_STORAGE_KEY = "jba_preorder_v1";
 
 export function initSite(): void {
   // Sticky Header
@@ -47,7 +48,170 @@ export function initSite(): void {
     });
   });
 
-  // Lightbox (covers both lookbook gallery and Aura Glow flyer trigger)
+  // Interactive Multi-Product Pre-Order List
+  const poCheckboxes = Array.from(
+    document.querySelectorAll<HTMLInputElement>(".js-preorder-checkbox")
+  );
+  const poCountEl = document.getElementById("preorder-count");
+  const poForm = document.getElementById("preorder-form") as HTMLFormElement | null;
+  const poFormView = document.getElementById("preorder-form-view");
+  const poConfirmView = document.getElementById("preorder-confirm-view");
+  const poSummary = document.getElementById("preorder-summary");
+  const poErr = document.getElementById("preorder-error");
+  const poEmailBtn = document.getElementById("po-email-btn") as HTMLAnchorElement | null;
+  const poCopyBtn = document.getElementById("po-copy-btn");
+  const poCopyStatus = document.getElementById("po-copy-status");
+  const poEditBtn = document.getElementById("po-edit-btn");
+  const poSavedBadge = document.getElementById("preorder-saved-badge");
+  let lastPreorderMessage = "";
+
+  function updatePreorderCount(): void {
+    const selected = poCheckboxes.filter((cb) => cb.checked).length;
+    if (poCountEl) poCountEl.textContent = String(selected);
+  }
+
+  poCheckboxes.forEach((cb) => {
+    cb.addEventListener("change", updatePreorderCount);
+  });
+
+  // Clicking "+ Add to My Pre-Order List" or any soap variety chip checks that product and scrolls to the Pre-Order List
+  document.querySelectorAll<HTMLElement>(".js-select-preorder").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetVal = btn.dataset.preorderValue;
+      if (targetVal) {
+        const match = poCheckboxes.find((cb) => cb.value === targetVal);
+        if (match) {
+          match.checked = true;
+          updatePreorderCount();
+        }
+      }
+      if (poFormView && poConfirmView) {
+        poFormView.hidden = false;
+        poConfirmView.hidden = true;
+      }
+      document.getElementById("preorder-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Restore any previously saved local pre-order state
+  try {
+    const saved = localStorage.getItem(PREORDER_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved) as { products?: string[]; name?: string; contact?: string };
+      if (Array.isArray(parsed.products)) {
+        poCheckboxes.forEach((cb) => {
+          if (parsed.products?.includes(cb.value)) cb.checked = true;
+        });
+        updatePreorderCount();
+      }
+      if (poSavedBadge && parsed.products?.length) {
+        poSavedBadge.hidden = false;
+      }
+    }
+  } catch {
+    // Ignore storage access restrictions
+  }
+
+  poEditBtn?.addEventListener("click", () => {
+    if (poFormView && poConfirmView) {
+      poFormView.hidden = false;
+      poConfirmView.hidden = true;
+    }
+  });
+
+  poForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const selectedProducts = poCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+    const data = new FormData(poForm);
+    const name = String(data.get("name") || "").trim();
+    const contact = String(data.get("contact") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const fulfillment = String(data.get("fulfillment") || "");
+    const notes = String(data.get("notes") || "").trim();
+
+    if (!selectedProducts.length) {
+      if (poErr) poErr.textContent = "Please select at least one product or soap bar to join the pre-order list.";
+      return;
+    }
+    if (!name) {
+      if (poErr) poErr.textContent = "Please enter your name so Justine can reserve your spot.";
+      document.getElementById("po-name")?.focus();
+      return;
+    }
+    if (!contact) {
+      if (poErr) poErr.textContent = "Please enter your email or Instagram handle so Justine can notify you at launch.";
+      document.getElementById("po-contact")?.focus();
+      return;
+    }
+
+    if (poErr) poErr.textContent = "";
+    if (poCopyStatus) poCopyStatus.textContent = "";
+
+    try {
+      localStorage.setItem(
+        PREORDER_STORAGE_KEY,
+        JSON.stringify({ products: selectedProducts, name, contact })
+      );
+      if (poSavedBadge) poSavedBadge.hidden = false;
+    } catch {
+      // Ignore storage errors
+    }
+
+    const subject = `Just Beauty Aesthetics Pre-Order List — ${name} (${selectedProducts.length} item${selectedProducts.length > 1 ? "s" : ""})`;
+    const msgLines = [
+      `Hi Justine! I'd love to join the Just Beauty Aesthetics Pre-Order List:`,
+      "",
+      ...selectedProducts.map((p) => `• ${p}`),
+      "",
+      `Name: ${name}`,
+      `Email / IG: ${contact}`,
+    ];
+    if (phone) msgLines.push(`Phone / SMS: ${phone}`);
+    if (fulfillment) msgLines.push(`Preference: ${fulfillment}`);
+    if (notes) msgLines.push(`Notes: ${notes}`);
+    lastPreorderMessage = msgLines.join("\n");
+
+    if (poEmailBtn) {
+      poEmailBtn.href = `mailto:${BRAND_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastPreorderMessage)}`;
+    }
+
+    if (poSummary) {
+      poSummary.innerHTML = "";
+      const rows: [string, string][] = [
+        ["Reserved Items", selectedProducts.join(" · ")],
+        ["Name", name],
+        ["Contact", contact],
+        ["Preference", fulfillment],
+      ];
+      if (phone) rows.push(["Phone", phone]);
+      if (notes) rows.push(["Notes", notes]);
+      rows.forEach(([label, val]) => {
+        const div = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(val));
+        poSummary.appendChild(div);
+      });
+    }
+
+    if (poFormView && poConfirmView) {
+      poFormView.hidden = true;
+      poConfirmView.hidden = false;
+    }
+  });
+
+  poCopyBtn?.addEventListener("click", async () => {
+    if (!lastPreorderMessage) return;
+    try {
+      await navigator.clipboard.writeText(lastPreorderMessage);
+      if (poCopyStatus) poCopyStatus.textContent = "Copied! Paste directly into @justbeauty_aesthetics DMs on Instagram.";
+    } catch {
+      if (poCopyStatus) poCopyStatus.textContent = "Ready to DM @justbeauty_aesthetics on Instagram.";
+    }
+  });
+
+  // Lightbox (covers lookbook gallery, product drop photos, and Aura Glow flyer)
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
   const lbCaption = document.getElementById("lightbox-caption");
@@ -91,7 +255,7 @@ export function initSite(): void {
     el.addEventListener("click", closeLightbox);
   });
 
-  // Booking & Waitlist Modal
+  // Booking Modal
   const modal = document.getElementById("booking-modal");
   const bookingForm = document.getElementById("booking-form") as HTMLFormElement | null;
   const formView = document.getElementById("booking-form-view");

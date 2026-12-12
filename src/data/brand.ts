@@ -3,6 +3,8 @@ import type { ImageMetadata } from "astro";
 import logoImg from "../assets/brand/logo.jpg";
 import peonyCover from "../assets/brand/peony-cover.jpg";
 import vanillaSuede from "../assets/brand/vanilla-suede.jpg";
+import petalKissOil from "../assets/brand/petal-kiss-oil.jpg";
+import artisanSoaps from "../assets/brand/artisan-soaps.jpg";
 import auraGlowFlyer from "../assets/brand/aura-glow-flyer.jpg";
 import gutHealth from "../assets/brand/gut-health.jpg";
 import blushTexture from "../assets/brand/blush-texture.jpg";
@@ -12,6 +14,8 @@ export const BRAND_IMAGES = {
   logo: logoImg,
   peonyCover,
   vanillaSuede,
+  petalKissOil,
+  artisanSoaps,
   auraGlowFlyer,
   gutHealth,
   blushTexture,
@@ -169,11 +173,107 @@ export const TREATMENTS: Treatment[] = [
   },
 ];
 
-export const VANILLA_SUEDE_INGREDIENTS = [
-  { name: "doTERRA Madagascar Vanilla", note: "Warm, velvety botanical aroma that lingers softly on skin" },
-  { name: "Cedarwood Essential Oil", note: "Grounding woody warmth that balances sweet vanilla" },
-  { name: "Aloe Vera & Vitamin E", note: "Calms, hydrates, and supports daily skin-barrier resilience" },
-  { name: "Shea Butter, Coconut & Apricot Kernel Oil", note: "Rich cushiony nourishment with a satin, non-greasy finish" },
+export interface PreorderProduct {
+  id: string;
+  dropTag: string;
+  name: string;
+  subtitle: string;
+  image: ImageMetadata;
+  alt: string;
+  description: string;
+  highlights: string[];
+  ingredientsNote: string;
+  selectValue: string;
+}
+
+export const PREORDER_PRODUCTS: PreorderProduct[] = [
+  {
+    id: "vanilla-suede",
+    dropTag: "Drop 01 · Body Lotion",
+    name: "Vanilla Suede",
+    subtitle: "Botanical Body Lotion",
+    image: vanillaSuede,
+    alt: "Just Beauty Aesthetics Vanilla Suede Body Lotion in an amber glass pump bottle on sunlit travertine stone",
+    description:
+      "Silky everyday hydration infused with warm Madagascar Vanilla and grounding Cedarwood inside a timeless amber apothecary pump bottle.",
+    highlights: [
+      "doTERRA Madagascar Vanilla & Cedarwood Essential Oil",
+      "Aloe Vera & Vitamin E barrier support",
+      "Shea Butter, Coconut Oil & Apricot Kernel Oil",
+    ],
+    ingredientsNote:
+      "Formulated with doTERRA Madagascar Vanilla, Cedarwood Essential Oil, Aloe Vera, Coconut Oil, Shea Butter, Apricot Kernel Oil, and Vitamin E.",
+    selectValue: "Vanilla Suede — Body Lotion",
+  },
+  {
+    id: "petal-kiss",
+    dropTag: "Drop 02 · Shimmer Oil",
+    name: "Petal Kiss",
+    subtitle: "Shimmer Body Oil",
+    image: petalKissOil,
+    alt: "Just Beauty Aesthetics Petal Kiss Shimmer Body Oil in a blush-pink glass dropper bottle infused with dried rose petals and fine golden shimmer",
+    description:
+      "A luminous rose-petal infused body oil suspended with fine sunlit shimmer for dewy, glass-skin radiance from collarbone to shoulders.",
+    highlights: [
+      "Infused with real dried pink rosebuds",
+      "Delicate sunlit golden shimmer finish",
+      "Keepsake blush-pink glass dropper bottle",
+    ],
+    ingredientsNote:
+      "Small-batch botanical shimmer body oil designed for a silky, radiant glow — full launch batch details shared with pre-order subscribers first.",
+    selectValue: "Petal Kiss — Shimmer Body Oil",
+  },
+  {
+    id: "artisan-soaps",
+    dropTag: "Drop 03 · Small Batch",
+    name: "Artisan Soap Collection",
+    subtitle: "Handcrafted · Skin-Loving Bars",
+    image: artisanSoaps,
+    alt: "Just Beauty Aesthetics Artisan Soap Collection featuring four handcrafted bars: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams",
+    description:
+      "Four handcrafted, small-batch botanical soap bars created for rich, creamy lather and gentle daily self-care: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams.",
+    highlights: [
+      "Natural ingredients · Rich, creamy lather",
+      "Gentle on skin · Perfect for daily self-care",
+      "4 signature scents: Pink Kiss, Blushing Bloom, Golden Silk & Velvet Dreams",
+    ],
+    ingredientsNote:
+      "Ingredients: Purified water, saponified oils of organic olive, organic coconut, palm, and shea butter, select essential and/or fragrance oils, mica, oxides, cosmetic glitter, and rolled oats (Golden Silk).",
+    selectValue: "Artisan Soap Collection (All 4 Bars)",
+  },
+];
+
+export const ARTISAN_SOAP_VARIETIES = [
+  {
+    name: "Pink Kiss",
+    note: "Velvety rose-marbled swirl",
+    selectValue: "Artisan Soap — Pink Kiss",
+  },
+  {
+    name: "Blushing Bloom",
+    note: "Layered floral & bright citrus petals",
+    selectValue: "Artisan Soap — Blushing Bloom",
+  },
+  {
+    name: "Golden Silk",
+    note: "Honeycomb-topped with gentle rolled oats",
+    selectValue: "Artisan Soap — Golden Silk",
+  },
+  {
+    name: "Velvet Dreams",
+    note: "Calming lavender & warm vanilla swirl",
+    selectValue: "Artisan Soap — Velvet Dreams",
+  },
+];
+
+export const PREORDER_CHECKLIST = [
+  { id: "po-vanilla-suede", label: "Vanilla Suede — Body Lotion", tag: "Lotion" },
+  { id: "po-petal-kiss", label: "Petal Kiss — Shimmer Body Oil", tag: "Body Oil" },
+  { id: "po-soap-pink-kiss", label: "Artisan Soap — Pink Kiss", tag: "Soap Bar" },
+  { id: "po-soap-blushing-bloom", label: "Artisan Soap — Blushing Bloom", tag: "Soap Bar" },
+  { id: "po-soap-golden-silk", label: "Artisan Soap — Golden Silk (Rolled Oats)", tag: "Soap Bar" },
+  { id: "po-soap-velvet-dreams", label: "Artisan Soap — Velvet Dreams", tag: "Soap Bar" },
+  { id: "po-soap-bundle", label: "Artisan Soap Collection (All 4 Bars)", tag: "Full Set" },
 ];
 
 export const GLOW_PILLARS = [
@@ -192,16 +292,28 @@ export interface GalleryCard {
 
 export const GALLERY_ITEMS: GalleryCard[] = [
   {
-    image: peonyCover,
-    alt: "Soft blush-pink peony bouquet bathed in morning sunlight",
-    title: "Soft Sanctuary Mood",
-    caption: "Just Beauty Aesthetics — Luxury Skincare & Self-Care Rituals in Tampa, FL",
+    image: petalKissOil,
+    alt: "Petal Kiss Shimmer Body Oil in a pink glass dropper bottle with dried rose petals",
+    title: "Petal Kiss Shimmer Body Oil",
+    caption: "Pre-Order Open — Rose-Petal Infused Shimmer Body Oil by Just Beauty Aesthetics",
+  },
+  {
+    image: artisanSoaps,
+    alt: "Handcrafted Artisan Soap Collection: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams",
+    title: "Artisan Soap Collection",
+    caption: "Pre-Order Open — Handcrafted Small-Batch Skin-Loving Soaps (4 Signature Scents)",
   },
   {
     image: vanillaSuede,
     alt: "Just Beauty Aesthetics Vanilla Suede Body Lotion in an amber glass pump bottle on travertine stone",
     title: "Vanilla Suede Body Lotion",
-    caption: "Coming Soon — Madagascar Vanilla & Cedarwood Essential Oil Body Lotion",
+    caption: "Pre-Order Open — Madagascar Vanilla & Cedarwood Essential Oil Body Lotion",
+  },
+  {
+    image: peonyCover,
+    alt: "Soft blush-pink peony bouquet bathed in morning sunlight",
+    title: "Soft Sanctuary Mood",
+    caption: "Just Beauty Aesthetics — Luxury Skincare & Self-Care Rituals in Tampa, FL",
   },
   {
     image: auraGlowFlyer,
@@ -214,17 +326,5 @@ export const GALLERY_ITEMS: GalleryCard[] = [
     alt: "Justine's Aesthetics editorial guide on The Power of Gut Health — Healthy Gut, Glowing You",
     title: "Holistic Gut-Skin Glow",
     caption: "A little self-care, a little science, and a whole lot of skincare love",
-  },
-  {
-    image: auraPrism,
-    alt: "Rainbow sunlight prism across a luminous white backdrop reading My aura is protected",
-    title: "Mindful Aura & Calm",
-    caption: "Protected energy, sound therapy, and unhurried self-care moments",
-  },
-  {
-    image: blushTexture,
-    alt: "Rich blush-rose, champagne cream, and warm espresso painterly palette texture",
-    title: "Signature Brand Palette",
-    caption: "Warm ivory, champagne travertine, blush peony, and espresso cocoa",
   },
 ];
