@@ -3,9 +3,17 @@ import { getImage, Image } from "astro:assets";
 import {
   ARTISAN_SOAP_VARIETIES,
   BRAND,
+  BRAND_IMAGES,
   PREORDER_CHECKLIST,
   PREORDER_PRODUCTS,
 } from "../data/brand";
+
+const soapMenuFull = await getImage({
+  src: BRAND_IMAGES.artisanSoapsMenu,
+  width: 900,
+  format: "webp",
+  quality: 90,
+});
 
 const preparedProducts = await Promise.all(
   PREORDER_PRODUCTS.map(async (prod) => {
@@ -70,18 +78,35 @@ const preparedProducts = await Promise.all(
               </ul>
 
               {prod.id === "artisan-soaps" && (
-                <div class="soap-varieties">
-                  {ARTISAN_SOAP_VARIETIES.map((soap) => (
-                    <button
-                      type="button"
-                      class="soap-chip js-select-preorder"
-                      data-preorder-value={soap.selectValue}
-                    >
-                      <strong>{soap.name}</strong>
-                      <span>{soap.note}</span>
-                    </button>
-                  ))}
-                </div>
+                <>
+                  <div class="soap-pricing-bar">
+                    <span><strong>$12</strong> Single</span>
+                    <span><strong>$22</strong> Any 2</span>
+                    <span><strong>$40</strong> All 4</span>
+                  </div>
+                  <div class="soap-varieties">
+                    {ARTISAN_SOAP_VARIETIES.map((soap) => (
+                      <button
+                        type="button"
+                        class="soap-chip js-select-preorder"
+                        data-preorder-value={soap.selectValue}
+                      >
+                        <strong>{soap.name}</strong>
+                        <small>{soap.scentTag}</small>
+                        <span>{soap.note}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    class="soap-menu-link"
+                    data-lightbox-trigger
+                    data-full={soapMenuFull.src}
+                    data-caption="Artisan Soap Collection Menu & Ingredients — $12 Single · $22 Pick Any 2 · $40 Full 4-Bar Collection"
+                  >
+                    View Official Soap Menu &amp; Ingredients Card ↗
+                  </button>
+                </>
               )}
 
               <p class="drop-ingredients">{prod.ingredientsNote}</p>

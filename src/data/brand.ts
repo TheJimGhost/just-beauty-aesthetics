@@ -5,6 +5,7 @@ import peonyCover from "../assets/brand/peony-cover.jpg";
 import vanillaSuede from "../assets/brand/vanilla-suede.jpg";
 import petalKissOil from "../assets/brand/petal-kiss-oil.jpg";
 import artisanSoaps from "../assets/brand/artisan-soaps.jpg";
+import artisanSoapsMenu from "../assets/brand/artisan-soaps-menu.jpg";
 import auraGlowFlyer from "../assets/brand/aura-glow-flyer.jpg";
 import gutHealth from "../assets/brand/gut-health.jpg";
 import blushTexture from "../assets/brand/blush-texture.jpg";
@@ -16,6 +17,7 @@ export const BRAND_IMAGES = {
   vanillaSuede,
   petalKissOil,
   artisanSoaps,
+  artisanSoapsMenu,
   auraGlowFlyer,
   gutHealth,
   blushTexture,
@@ -225,55 +227,60 @@ export const PREORDER_PRODUCTS: PreorderProduct[] = [
   },
   {
     id: "artisan-soaps",
-    dropTag: "Drop 03 · Small Batch",
+    dropTag: "Drop 03 · $12 · 2/$22 · Set $40",
     name: "Artisan Soap Collection",
-    subtitle: "Handcrafted · Skin-Loving Bars",
+    subtitle: "Cold-Process · Handcrafted · Small Batch",
     image: artisanSoaps,
-    alt: "Just Beauty Aesthetics Artisan Soap Collection featuring four handcrafted bars: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams",
+    alt: "Just Beauty Aesthetics Artisan Soap Collection featuring four handcrafted cold-process bars: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams",
     description:
-      "Four handcrafted, small-batch botanical soap bars created for rich, creamy lather and gentle daily self-care: Pink Kiss, Blushing Bloom, Golden Silk, and Velvet Dreams.",
+      "Beautifully handcrafted cold-process soaps made with organic olive oil, organic coconut oil, palm oil, and shea butter for a rich, luxurious lather. Individual bar $12 · Any two bars $22 · Complete 4-bar collection $40.",
     highlights: [
-      "Natural ingredients · Rich, creamy lather",
-      "Gentle on skin · Perfect for daily self-care",
-      "4 signature scents: Pink Kiss, Blushing Bloom, Golden Silk & Velvet Dreams",
+      "Individual bar $12 · Pick Any 2 for $22 · Complete Collection (4 Bars) $40",
+      "Cold-process base: organic olive, organic coconut, palm & shea butter",
+      "Handmade soap bars may vary slightly in color and swirl pattern",
     ],
     ingredientsNote:
-      "Ingredients: Purified water, saponified oils of organic olive, organic coconut, palm, and shea butter, select essential and/or fragrance oils, mica, oxides, cosmetic glitter, and rolled oats (Golden Silk).",
-    selectValue: "Artisan Soap Collection (All 4 Bars)",
+      "Base ingredients in all soaps: Purified water, saponified oils of organic olive, organic coconut, palm, and shea butter. Per-bar botanicals: Pink Kiss (essential/fragrance oils, zinc oxide, mica, cosmetic glitter) · Blushing Bloom (essential/fragrance oils, mica, oxides, cosmetic glitter) · Golden Silk (essential/fragrance oil, rolled oats, mica) · Velvet Dreams (essential/fragrance oils, mica).",
+    selectValue: "Complete Artisan Soap Collection (All 4 Bars — $40)",
   },
 ];
 
 export const ARTISAN_SOAP_VARIETIES = [
   {
     name: "Pink Kiss",
-    note: "Velvety rose-marbled swirl",
-    selectValue: "Artisan Soap — Pink Kiss",
+    scentTag: "Rosey Glow · $12",
+    note: "Romantic, freshly cut roses",
+    selectValue: "Artisan Soap — Pink Kiss ($12)",
   },
   {
     name: "Blushing Bloom",
-    note: "Layered floral & bright citrus petals",
-    selectValue: "Artisan Soap — Blushing Bloom",
+    scentTag: "Grapefruit Lily · $12",
+    note: "Refreshing grapefruit & delicate lily",
+    selectValue: "Artisan Soap — Blushing Bloom ($12)",
   },
   {
     name: "Golden Silk",
-    note: "Honeycomb-topped with gentle rolled oats",
-    selectValue: "Artisan Soap — Golden Silk",
+    scentTag: "Honey Almond · $12",
+    note: "Warm honey, sweet almond & rolled oats",
+    selectValue: "Artisan Soap — Golden Silk ($12)",
   },
   {
     name: "Velvet Dreams",
-    note: "Calming lavender & warm vanilla swirl",
-    selectValue: "Artisan Soap — Velvet Dreams",
+    scentTag: "Lavender Vanilla · $12",
+    note: "Soft lavender & comforting vanilla",
+    selectValue: "Artisan Soap — Velvet Dreams ($12)",
   },
 ];
 
 export const PREORDER_CHECKLIST = [
-  { id: "po-vanilla-suede", label: "Vanilla Suede — Body Lotion", tag: "Lotion" },
+  { id: "po-vanilla-suede", label: "Vanilla Suede — Body Lotion", tag: "Body Lotion" },
   { id: "po-petal-kiss", label: "Petal Kiss — Shimmer Body Oil", tag: "Body Oil" },
-  { id: "po-soap-pink-kiss", label: "Artisan Soap — Pink Kiss", tag: "Soap Bar" },
-  { id: "po-soap-blushing-bloom", label: "Artisan Soap — Blushing Bloom", tag: "Soap Bar" },
-  { id: "po-soap-golden-silk", label: "Artisan Soap — Golden Silk (Rolled Oats)", tag: "Soap Bar" },
-  { id: "po-soap-velvet-dreams", label: "Artisan Soap — Velvet Dreams", tag: "Soap Bar" },
-  { id: "po-soap-bundle", label: "Artisan Soap Collection (All 4 Bars)", tag: "Full Set" },
+  { id: "po-soap-pink-kiss", label: "Artisan Soap — Pink Kiss ($12)", tag: "Rosey Glow" },
+  { id: "po-soap-blushing-bloom", label: "Artisan Soap — Blushing Bloom ($12)", tag: "Grapefruit Lily" },
+  { id: "po-soap-golden-silk", label: "Artisan Soap — Golden Silk ($12)", tag: "Honey Almond" },
+  { id: "po-soap-velvet-dreams", label: "Artisan Soap — Velvet Dreams ($12)", tag: "Lavender Vanilla" },
+  { id: "po-soap-pair", label: "Pick Any 2 Artisan Soap Bars ($22)", tag: "Save $2" },
+  { id: "po-soap-bundle", label: "Complete Artisan Soap Collection (All 4 Bars — $40)", tag: "Save $8 · Full Set" },
 ];
 
 export const GLOW_PILLARS = [
@@ -310,10 +317,10 @@ export const GALLERY_ITEMS: GalleryCard[] = [
     caption: "Pre-Order Open — Madagascar Vanilla & Cedarwood Essential Oil Body Lotion",
   },
   {
-    image: peonyCover,
-    alt: "Soft blush-pink peony bouquet bathed in morning sunlight",
-    title: "Soft Sanctuary Mood",
-    caption: "Just Beauty Aesthetics — Luxury Skincare & Self-Care Rituals in Tampa, FL",
+    image: artisanSoapsMenu,
+    alt: "Artisan Soap Collection official menu & ingredients card showing $12 single bars, $22 pick any 2, and $40 full 4-bar collection",
+    title: "Artisan Soap Menu & Pricing",
+    caption: "Individual Bar $12 · Pick Any 2 $22 · Full 4-Bar Collection $40 (Pre-Order Open)",
   },
   {
     image: auraGlowFlyer,
