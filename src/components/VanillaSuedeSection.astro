@@ -57,10 +57,10 @@ const preparedProducts = await Promise.all(
                 quality={88}
                 loading="lazy"
               />
-              <span class="drop-badge">{prod.dropTag}</span>
             </button>
 
             <div class="drop-body">
+              <span class="drop-tag-inline">{prod.dropTag}</span>
               <h3>{prod.name}</h3>
               <span class="drop-sub">{prod.subtitle}</span>
               <p class="drop-desc">{prod.description}</p>
